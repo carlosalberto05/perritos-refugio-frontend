@@ -1,0 +1,10 @@
+{
+  "name": "perritos-refugio-frontend",
+  "deploy": {
+    "install": "npm ci",
+    // Run the Next.js adapter, then split oversized prerender routes in the
+    // generated manifest (adapter emits one giant regex that Amplify Gen 3 edge rejects).
+    "build": "npx @aws-amplifygen3/adapter-nextjs && node scripts/fix-amplify-manifest.mjs",
+    "output_directory": ".amplify"
+  }
+}
